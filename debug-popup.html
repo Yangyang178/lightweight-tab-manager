@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>收纳功能调试</title>
+    <style>
+        body {
+            width: 500px;
+            min-height: 400px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        .debug-section {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .debug-button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 3px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .debug-button:hover {
+            background: #1976D2;
+        }
+        .store-button {
+            background: #FF5722;
+            font-weight: bold;
+        }
+        .store-button:hover {
+            background: #D84315;
+        }
+        .log-area {
+            margin-top: 10px;
+            padding: 8px;
+            background: #f9f9f9;
+            border-radius: 3px;
+            font-size: 11px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        .success {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        .tabs-info {
+            background: #e3f2fd;
+            padding: 8px;
+            border-radius: 3px;
+            margin: 5px 0;
+            font-size: 11px;
+        }
+        .permission-check {
+            background: #fff3e0;
+            padding: 8px;
+            border-radius: 3px;
+            margin: 5px 0;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>收纳功能调试器</h2>
+        <div id="status">准备就绪</div>
+    </div>
+
+    <div class="debug-section">
+        <h4>权限检查</h4>
+        <button class="debug-button" id="checkPermissionsBtn">检查权限</button>
+        <div id="permissionResult" class="permission-check"></div>
+    </div>
+
+    <div class="debug-section">
+        <h4>标签页信息</h4>
+        <button class="debug-button" id="getTabsInfoBtn">获取标签页信息</button>
+        <button class="debug-button" id="getStorageInfoBtn">检查存储</button>
+        <div id="tabsInfo" class="tabs-info"></div>
+    </div>
+
+    <div class="debug-section">
+        <h4>收纳功能测试</h4>
+        <button class="debug-button store-button" id="testStoreFunctionBtn">🔥 测试收纳功能</button>
+        <button class="debug-button" id="testRestoreFunctionBtn">恢复标签页</button>
+        <button class="debug-button" id="clearStorageBtn">清空存储</button>
+        <div id="storeResult" class="log-area"></div>
+    </div>
+
+    <div class="debug-section">
+        <h4>详细日志</h4>
+        <button class="debug-button" id="clearLogsBtn">清空日志</button>
+        <div id="debugLogs" class="log-area"></div>
+    </div>
+
+    <script src="debug-popup.js"></script>
+</body>
+</html>

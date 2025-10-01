@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>插件图标测试</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 40px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+        
+        .icon-section {
+            margin-bottom: 60px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .icon-section h2 {
+            color: #495057;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+        
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .icon-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .icon-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .icon-display {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80px;
+        }
+        
+        .icon-label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 1.1em;
+        }
+        
+        .size-16 { width: 16px; height: 16px; }
+        .size-48 { width: 48px; height: 48px; }
+        .size-128 { width: 128px; height: 128px; }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .old-icons, .new-icons {
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        .old-icons {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+        }
+        
+        .new-icons {
+            background: #d1ecf1;
+            border: 2px solid #bee5eb;
+        }
+        
+        .old-icons h3 {
+            color: #856404;
+        }
+        
+        .new-icons h3 {
+            color: #0c5460;
+        }
+        
+        .features {
+            background: #e7f3ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border: 2px solid #b3d9ff;
+        }
+        
+        .features h3 {
+            color: #0056b3;
+            margin-bottom: 20px;
+        }
+        
+        .features ul {
+            color: #495057;
+            line-height: 1.8;
+        }
+        
+        .features li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 标签页管理插件 - 新图标设计</h1>
+        
+        <div class="icon-section">
+            <h2>新图标设计展示</h2>
+            <div class="icon-grid">
+                <div class="icon-item">
+                    <div class="icon-display">
+                        <img src="icons/icon16.svg" alt="16px图标" class="size-16">
+                    </div>
+                    <div class="icon-label">16px - 工具栏图标</div>
+                </div>
+                
+                <div class="icon-item">
+                    <div class="icon-display">
+                        <img src="icons/icon48.svg" alt="48px图标" class="size-48">
+                    </div>
+                    <div class="icon-label">48px - 扩展管理页面</div>
+                </div>
+                
+                <div class="icon-item">
+                    <div class="icon-display">
+                        <img src="icons/icon128.svg" alt="128px图标" class="size-128">
+                    </div>
+                    <div class="icon-label">128px - 应用商店</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <h3>🎯 新图标设计特点</h3>
+            <ul>
+                <li><strong>层叠标签页效果：</strong>通过多层标签页的视觉设计，直观展现标签页管理功能</li>
+                <li><strong>收纳图标：</strong>右上角的绿色收纳图标突出了插件的核心功能</li>
+                <li><strong>现代渐变背景：</strong>保持了原有的紫色渐变主题，与插件UI保持一致</li>
+                <li><strong>清晰的视觉层次：</strong>前景标签页清晰可见，背景标签页适度透明</li>
+                <li><strong>标签页内容模拟：</strong>添加了模拟的文本内容线条，更真实地表现标签页</li>
+                <li><strong>标题栏细节：</strong>包含了浏览器标签页的经典元素（关闭按钮等）</li>
+                <li><strong>SVG矢量格式：</strong>确保在所有尺寸下都保持清晰锐利</li>
+            </ul>
+        </div>
+        
+        <div class="icon-section">
+            <h2>不同场景下的显示效果</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="icon-item">
+                    <h4>浏览器工具栏</h4>
+                    <div class="icon-display" style="background: #f1f3f4; padding: 10px; border-radius: 8px;">
+                        <img src="icons/icon16.svg" alt="工具栏图标" class="size-16">
+                        <span style="margin-left: 8px; color: #5f6368; font-size: 13px;">标签管理</span>
+                    </div>
+                </div>
+                
+                <div class="icon-item">
+                    <h4>扩展程序页面</h4>
+                    <div class="icon-display" style="background: #fff; padding: 15px; border: 1px solid #dadce0; border-radius: 8px;">
+                        <img src="icons/icon48.svg" alt="扩展页面图标" class="size-48">
+                    </div>
+                </div>
+                
+                <div class="icon-item">
+                    <h4>Chrome应用商店</h4>
+                    <div class="icon-display" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 20px; border-radius: 12px;">
+                        <img src="icons/icon128.svg" alt="应用商店图标" class="size-128">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

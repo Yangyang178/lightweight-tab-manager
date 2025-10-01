@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扩展功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .test-button:hover {
+            background: #45a049;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 3px;
+            white-space: pre-wrap;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        .success {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chrome扩展功能测试</h1>
+    
+    <div class="test-section">
+        <h3>环境检测</h3>
+        <button class="test-button" onclick="testEnvironment()">检测环境</button>
+        <div id="envResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>基础API测试</h3>
+        <button class="test-button" onclick="testGetTabs()">获取标签页</button>
+        <button class="test-button" onclick="testStorage()">测试存储</button>
+        <div id="apiResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>消息传递测试</h3>
+        <button class="test-button" onclick="testMessagePassing()">测试消息传递</button>
+        <div id="messageResult" class="result"></div>
+    </div>
+
+    <script>
+        function log(message, isError = false) {
+            console.log(message);
+            const resultDiv = document.getElementById('envResult');
+            resultDiv.textContent += message + '\n';
+            resultDiv.className = 'result ' + (isError ? 'error' : 'success');
+        }
+
+        function logApi(message, isError = false) {
+            console.log(message);
+            const resultDiv = document.getElementById('apiResult');
+            resultDiv.textContent += message + '\n';
+            resultDiv.className = 'result ' + (isError ? 'error' : 'success');
+        }
+
+        function logMessage(message, isError = false) {
+            console.log(message);
+            const resultDiv = document.getElementById('messageResult');
+            resultDiv.textContent += message + '\n';
+            resultDiv.className = 'result ' + (isError ? 'error' : 'success');
+        }
+
+        function testEnvironment() {
+            document.getElementById('envResult').textContent = '';
+            
+            log('开始环境检测...');
+            
+            // 检查Chrome扩展环境
+            if (typeof chrome === 'undefined') {
+                log('错误: chrome对象不存在', true);
+                return;
+            }
+            log('✓ chrome对象存在');
+
+            // 检查扩展API
+            if (!chrome.tabs) {
+                log('错误: chrome.tabs API不可用', true);
+                return;
+            }
+            log('✓ chrome.tabs API可用');
+
+            if (!chrome.storage) {
+                log('错误: chrome.storage API不可用', true);
+                return;
+            }
+            log('✓ chrome.storage API可用');
+
+            if (!chrome.runtime) {
+                log('错误: chrome.runtime API不可用', true);
+                return;
+            }
+            log('✓ chrome.runtime API可用');
+
+            log('环境检测完成 - 所有必需的API都可用');
+        }
+
+        async function testGetTabs() {
+            document.getElementById('apiResult').textContent = '';
+            
+            logApi('开始测试获取标签页...');
+            
+            try {
+                const tabs = await chrome.tabs.query({});
+                logApi(`✓ 成功获取 ${tabs.length} 个标签页`);
+                
+                if (tabs.length > 0) {
+                    logApi(`当前活跃标签页: ${tabs.find(tab => tab.active)?.title || '未找到'}`);
+                }
+            } catch (error) {
+                logApi(`错误: ${error.message}`, true);
+            }
+        }
+
+        async function testStorage() {
+            logApi('开始测试存储功能...');
+            
+            try {
+                // 测试写入
+                const testData = { test: 'value', timestamp: Date.now() };
+                await chrome.storage.local.set({ testData });
+                logApi('✓ 数据写入成功');
+                
+                // 测试读取
+                const result = await chrome.storage.local.get(['testData']);
+                if (result.testData && result.testData.test === 'value') {
+                    logApi('✓ 数据读取成功');
+                } else {
+                    logApi('错误: 数据读取失败', true);
+                }
+                
+                // 清理测试数据
+                await chrome.storage.local.remove(['testData']);
+                logApi('✓ 测试数据清理完成');
+                
+            } catch (error) {
+                logApi(`存储测试错误: ${error.message}`, true);
+            }
+        }
+
+        async function testMessagePassing() {
+            document.getElementById('messageResult').textContent = '';
+            
+            logMessage('开始测试消息传递...');
+            
+            try {
+                const response = await chrome.runtime.sendMessage({
+                    action: 'test',
+                    data: 'hello from popup'
+                });
+                
+                if (response) {
+                    logMessage(`✓ 收到background响应: ${JSON.stringify(response)}`);
+                } else {
+                    logMessage('警告: background没有响应', true);
+                }
+            } catch (error) {
+                logMessage(`消息传递错误: ${error.message}`, true);
+            }
+        }
+
+        // 页面加载时自动运行环境检测
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(testEnvironment, 500);
+        });
+    </script>
+</body>
+</html>

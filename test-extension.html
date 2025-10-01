@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扩展功能测试页面</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .test-button {
+            background: #007acc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #005a9e;
+        }
+        .log-area {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chrome扩展功能测试页面</h1>
+    
+    <div class="test-section">
+        <h2>环境检测</h2>
+        <button class="test-button" onclick="checkEnvironment()">检测Chrome扩展环境</button>
+        <div id="env-status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>API测试</h2>
+        <button class="test-button" onclick="testGetAllTabs()">测试获取所有标签页</button>
+        <button class="test-button" onclick="testStoreAllTabs()">测试收纳所有标签页</button>
+        <button class="test-button" onclick="testRestoreStoredTabs()">测试恢复标签页</button>
+        <div id="api-status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>消息传递测试</h2>
+        <button class="test-button" onclick="testMessagePassing()">测试与Background脚本通信</button>
+        <div id="message-status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>调试日志</h2>
+        <button class="test-button" onclick="clearLogs()">清空日志</button>
+        <div id="log-area" class="log-area"></div>
+    </div>
+
+    <script>
+        let logArea = document.getElementById('log-area');
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${message}`;
+            console.log(logEntry);
+            
+            const div = document.createElement('div');
+            div.textContent = logEntry;
+            div.style.color = type === 'error' ? '#ff6b6b' : type === 'success' ? '#51cf66' : '#d4d4d4';
+            logArea.appendChild(div);
+            logArea.scrollTop = logArea.scrollHeight;
+        }
+
+        function clearLogs() {
+            logArea.innerHTML = '';
+        }
+
+        function showStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function checkEnvironment() {
+            log('开始检测Chrome扩展环境...');
+            
+            if (typeof chrome === 'undefined') {
+                log('Chrome API不可用', 'error');
+                showStatus('env-status', '❌ Chrome API不可用 - 请在Chrome扩展环境中运行', 'error');
+                return;
+            }
+
+            if (!chrome.runtime) {
+                log('chrome.runtime不可用', 'error');
+                showStatus('env-status', '❌ chrome.runtime不可用', 'error');
+                return;
+            }
+
+            if (!chrome.runtime.id) {
+                log('chrome.runtime.id不可用', 'error');
+                showStatus('env-status', '❌ chrome.runtime.id不可用 - 请在扩展popup中运行', 'error');
+                return;
+            }
+
+            log('Chrome扩展环境检测通过', 'success');
+            log(`扩展ID: ${chrome.runtime.id}`, 'success');
+            showStatus('env-status', '✅ Chrome扩展环境正常', 'success');
+        }
+
+        async function testGetAllTabs() {
+            log('测试获取所有标签页...');
+            
+            try {
+                if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) {
+                    throw new Error('Chrome扩展环境不可用');
+                }
+
+                const response = await chrome.runtime.sendMessage({ action: 'getAllTabs' });
+                log(`获取标签页响应: ${JSON.stringify(response)}`, 'success');
+                
+                if (response && response.success) {
+                    showStatus('api-status', `✅ 成功获取 ${response.tabs.length} 个标签页`, 'success');
+                } else {
+                    showStatus('api-status', `❌ 获取标签页失败: ${response ? response.message : '未知错误'}`, 'error');
+                }
+            } catch (error) {
+                log(`获取标签页失败: ${error.message}`, 'error');
+                showStatus('api-status', `❌ 获取标签页失败: ${error.message}`, 'error');
+            }
+        }
+
+        async function testStoreAllTabs() {
+            log('测试收纳所有标签页...');
+            
+            try {
+                if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) {
+                    throw new Error('Chrome扩展环境不可用');
+                }
+
+                const response = await chrome.runtime.sendMessage({ action: 'storeAllTabs' });
+                log(`收纳标签页响应: ${JSON.stringify(response)}`, 'success');
+                
+                if (response && response.success) {
+                    showStatus('api-status', `✅ 成功收纳 ${response.count} 个标签页`, 'success');
+                } else {
+                    showStatus('api-status', `❌ 收纳标签页失败: ${response ? response.message : '未知错误'}`, 'error');
+                }
+            } catch (error) {
+                log(`收纳标签页失败: ${error.message}`, 'error');
+                showStatus('api-status', `❌ 收纳标签页失败: ${error.message}`, 'error');
+            }
+        }
+
+        async function testRestoreStoredTabs() {
+            log('测试恢复标签页...');
+            
+            try {
+                if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) {
+                    throw new Error('Chrome扩展环境不可用');
+                }
+
+                const response = await chrome.runtime.sendMessage({ action: 'restoreStoredTabs' });
+                log(`恢复标签页响应: ${JSON.stringify(response)}`, 'success');
+                
+                if (response && response.success) {
+                    showStatus('api-status', `✅ 成功恢复 ${response.count} 个标签页`, 'success');
+                } else {
+                    showStatus('api-status', `❌ 恢复标签页失败: ${response ? response.message : '未知错误'}`, 'error');
+                }
+            } catch (error) {
+                log(`恢复标签页失败: ${error.message}`, 'error');
+                showStatus('api-status', `❌ 恢复标签页失败: ${error.message}`, 'error');
+            }
+        }
+
+        async function testMessagePassing() {
+            log('测试消息传递...');
+            
+            try {
+                if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) {
+                    throw new Error('Chrome扩展环境不可用');
+                }
+
+                // 发送测试消息
+                const testMessage = { action: 'test', timestamp: Date.now() };
+                log(`发送测试消息: ${JSON.stringify(testMessage)}`);
+                
+                const response = await chrome.runtime.sendMessage(testMessage);
+                log(`收到响应: ${JSON.stringify(response)}`, 'success');
+                
+                showStatus('message-status', '✅ 消息传递测试成功', 'success');
+            } catch (error) {
+                log(`消息传递失败: ${error.message}`, 'error');
+                showStatus('message-status', `❌ 消息传递失败: ${error.message}`, 'error');
+            }
+        }
+
+        // 页面加载时自动检测环境
+        window.addEventListener('load', () => {
+            log('页面加载完成，开始自动检测...');
+            checkEnvironment();
+        });
+    </script>
+</body>
+</html>

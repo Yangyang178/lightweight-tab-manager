@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标签页管理器</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 7V17C3 18.1046 3.89543 19 5 19H19C20.1046 19 21 18.1046 21 17V7M3 7L12 2L21 7M3 7V9H21V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 12H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1 class="title">标签页管理器</h1>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">📊</span>
+                        <span id="tabCount">0 个标签页</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">📦</span>
+                        <span id="storedCount">0 个已收纳</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 搜索区域 -->
+        <section class="search-section">
+            <div class="search-box">
+                <div class="search-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <input type="text" id="searchInput" placeholder="搜索标签页标题或网址..." autofocus>
+                <button id="clearSearch" class="clear-btn" title="清空搜索">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2"/>
+                        <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- 操作按钮区域 -->
+        <section class="actions">
+            <button id="storeAllBtn" class="action-btn store-btn" title="收纳所有非活跃标签页">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="2"/>
+                    <polyline points="3.27,6.96 12,12.01 20.73,6.96" stroke="currentColor" stroke-width="2"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                收纳全部
+            </button>
+            <button id="restoreBtn" class="action-btn restore-btn" title="恢复已收纳的标签页">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 11v6" stroke="currentColor" stroke-width="2"/>
+                    <path d="M9 14l3-3 3 3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                恢复收纳
+            </button>
+            <button id="refreshBtn" class="action-btn refresh-btn" title="刷新标签页列表">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" stroke="currentColor" stroke-width="2"/>
+                    <path d="M21 3v5h-5" stroke="currentColor" stroke-width="2"/>
+                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" stroke="currentColor" stroke-width="2"/>
+                    <path d="M3 21v-5h5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                刷新
+            </button>
+        </section>
+
+        <!-- 标签页列表 -->
+        <div class="tabs-section">
+            <div class="section-header">
+                <span class="section-title">当前标签页</span>
+                <span id="filteredCount" class="filtered-count"></span>
+            </div>
+            <div id="tabsList" class="tabs-list">
+                <!-- 标签页项目将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <!-- 已收纳标签页列表 -->
+        <div class="stored-section" id="storedSection">
+            <div class="section-header">
+                <span class="section-title">已收纳标签页</span>
+                <div class="stored-actions">
+                    <button id="selectAllStoredBtn" class="select-all-btn" title="全选/取消全选">全选</button>
+                    <button id="clearStoredBtn" class="clear-stored-btn" title="清空已收纳">清空</button>
+                </div>
+            </div>
+            
+            <!-- 批量操作区域 -->
+            <div class="batch-actions" id="batchActions" style="display: none;">
+                <div class="batch-info">
+                    <span id="selectedCount">已选择 0 项</span>
+                </div>
+                <div class="batch-buttons">
+                    <button id="restoreSelectedBtn" class="batch-btn restore-selected-btn" title="恢复选中的标签页">
+                        📂 恢复选中
+                    </button>
+                    <button id="deleteSelectedBtn" class="batch-btn delete-selected-btn" title="删除选中的标签页">
+                        🗑️ 删除选中
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 空状态提示 -->
+            <div id="storedEmptyState" class="empty-state" style="display: none;">
+                <div class="empty-icon">📦</div>
+                <div class="empty-text">暂无已收纳的标签页</div>
+                <div class="empty-hint">点击上方"收纳全部"按钮来收纳当前标签页</div>
+            </div>
+            
+            <div id="storedTabsList" class="tabs-list">
+                <!-- 已收纳标签页项目将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <!-- 空状态提示 -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.66 0 3.22.45 4.56 1.23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h3>标签页管理完成</h3>
+            <p>所有标签页都已整理完毕，保持良好的浏览习惯！</p>
+        </div>
+
+        <!-- 消息提示 -->
+        <div id="message" class="message" style="display: none;"></div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

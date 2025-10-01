@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG转PNG工具</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .icon-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .icon-preview {
+            margin: 10px;
+            display: inline-block;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            margin: 10px;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .download-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 SVG图标转PNG工具</h1>
+        
+        <div class="icon-section">
+            <h3>16x16 图标</h3>
+            <div class="icon-preview">
+                <canvas id="canvas16" width="16" height="16"></canvas>
+                <br>
+                <button onclick="downloadIcon(16)">下载 16x16 PNG</button>
+            </div>
+        </div>
+        
+        <div class="icon-section">
+            <h3>48x48 图标</h3>
+            <div class="icon-preview">
+                <canvas id="canvas48" width="48" height="48"></canvas>
+                <br>
+                <button onclick="downloadIcon(48)">下载 48x48 PNG</button>
+            </div>
+        </div>
+        
+        <div class="icon-section">
+            <h3>96x96 图标</h3>
+            <div class="icon-preview">
+                <canvas id="canvas96" width="96" height="96"></canvas>
+                <br>
+                <button onclick="downloadIcon(96)">下载 96x96 PNG</button>
+            </div>
+        </div>
+        
+        <div class="icon-section">
+            <h3>128x128 图标</h3>
+            <div class="icon-preview">
+                <canvas id="canvas128" width="128" height="128"></canvas>
+                <br>
+                <button onclick="downloadIcon(128)">下载 128x128 PNG</button>
+            </div>
+        </div>
+        
+        <div class="download-section">
+            <button onclick="downloadAllIcons()" style="font-size: 16px; padding: 15px 30px;">📦 下载所有PNG图标</button>
+        </div>
+    </div>
+
+    <script>
+        // SVG图标数据
+        const svgData = {
+            16: `<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="8" cy="8" r="7.5" fill="url(#grad1)"/>
+                <rect x="2.5" y="5.5" width="8" height="5" rx="0.8" fill="#ffffff" opacity="0.3" transform="rotate(-8 6.5 8)"/>
+                <rect x="3" y="6" width="7" height="4.5" rx="0.6" fill="#ffffff" opacity="0.5" transform="rotate(-4 6.5 8.25)"/>
+                <rect x="3.5" y="6.5" width="9" height="6" rx="1" fill="#ffffff"/>
+                <rect x="4.5" y="8" width="5" height="0.8" rx="0.4" fill="#667eea" opacity="0.6"/>
+                <rect x="4.5" y="9.2" width="3.5" height="0.6" rx="0.3" fill="#667eea" opacity="0.4"/>
+                <rect x="4.5" y="10.4" width="4.5" height="0.6" rx="0.3" fill="#667eea" opacity="0.4"/>
+                <circle cx="11.5" cy="4.5" r="1.8" fill="#10b981"/>
+                <path d="M10.8 4.5 L11.5 3.8 L12.2 4.5" stroke="#ffffff" stroke-width="0.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="11.1" y="4.2" width="0.8" height="1.5" fill="#ffffff"/>
+            </svg>`,
+            48: `<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="24" cy="24" r="22" fill="url(#grad1)"/>
+                <rect x="8" y="16" width="24" height="16" rx="2" fill="#ffffff" opacity="0.3" transform="rotate(-8 20 24)"/>
+                <rect x="10" y="18" width="22" height="14" rx="1.5" fill="#ffffff" opacity="0.5" transform="rotate(-4 21 25)"/>
+                <rect x="12" y="20" width="26" height="18" rx="2.5" fill="#ffffff"/>
+                <rect x="15" y="24" width="16" height="2" rx="1" fill="#667eea" opacity="0.7"/>
+                <rect x="15" y="27" width="12" height="1.5" rx="0.75" fill="#667eea" opacity="0.5"/>
+                <rect x="15" y="30" width="14" height="1.5" rx="0.75" fill="#667eea" opacity="0.5"/>
+                <rect x="15" y="33" width="10" height="1.5" rx="0.75" fill="#667eea" opacity="0.5"/>
+                <circle cx="34" cy="14" r="5" fill="#10b981"/>
+                <path d="M31.5 14 L34 11.5 L36.5 14" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="33" y="13" width="2" height="4" fill="#ffffff"/>
+            </svg>`,
+            96: `<svg width="96" height="96" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="48" cy="48" r="44" fill="url(#grad1)"/>
+                <rect x="16" y="32" width="48" height="32" rx="4" fill="#ffffff" opacity="0.3" transform="rotate(-8 40 48)"/>
+                <rect x="20" y="36" width="44" height="28" rx="3" fill="#ffffff" opacity="0.5" transform="rotate(-4 42 50)"/>
+                <rect x="24" y="40" width="52" height="36" rx="5" fill="#ffffff"/>
+                <rect x="30" y="48" width="32" height="4" rx="2" fill="#667eea" opacity="0.7"/>
+                <rect x="30" y="54" width="24" height="3" rx="1.5" fill="#667eea" opacity="0.5"/>
+                <rect x="30" y="60" width="28" height="3" rx="1.5" fill="#667eea" opacity="0.5"/>
+                <rect x="30" y="66" width="20" height="3" rx="1.5" fill="#667eea" opacity="0.5"/>
+                <circle cx="68" cy="28" r="10" fill="#10b981"/>
+                <path d="M63 28 L68 23 L73 28" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="66" y="26" width="4" height="8" fill="#ffffff"/>
+            </svg>`,
+            128: `<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="64" cy="64" r="60" fill="url(#grad1)"/>
+                <rect x="20" y="42" width="64" height="44" rx="6" fill="#ffffff" opacity="0.3" transform="rotate(-8 52 64)"/>
+                <rect x="24" y="46" width="60" height="40" rx="4" fill="#ffffff" opacity="0.5" transform="rotate(-4 54 66)"/>
+                <rect x="28" y="50" width="70" height="50" rx="6" fill="#ffffff"/>
+                <rect x="36" y="62" width="44" height="6" rx="3" fill="#667eea" opacity="0.7"/>
+                <rect x="36" y="72" width="32" height="4" rx="2" fill="#667eea" opacity="0.5"/>
+                <rect x="36" y="80" width="38" height="4" rx="2" fill="#667eea" opacity="0.5"/>
+                <rect x="36" y="88" width="28" height="4" rx="2" fill="#667eea" opacity="0.5"/>
+                <circle cx="92" cy="36" r="14" fill="#10b981"/>
+                <path d="M85 36 L92 29 L99 36" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="88" y="34" width="8" height="12" fill="#ffffff"/>
+            </svg>`
+        };
+
+        function svgToPng(svgString, size, callback) {
+            const img = new Image();
+            const canvas = document.getElementById(`canvas${size}`);
+            const ctx = canvas.getContext('2d');
+            
+            // 导出严格尺寸：不受devicePixelRatio影响
+            canvas.width = size;
+            canvas.height = size;
+            canvas.style.width = size + 'px';
+            canvas.style.height = size + 'px';
+            
+            img.onload = function() {
+                ctx.clearRect(0, 0, size, size);
+                ctx.drawImage(img, 0, 0, size, size);
+                if (callback) callback();
+            };
+            
+            const svgBlob = new Blob([svgString], {type: 'image/svg+xml;charset=utf-8'});
+            const url = URL.createObjectURL(svgBlob);
+            img.src = url;
+        }
+
+        function downloadIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const link = document.createElement('a');
+            link.download = `icon${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function downloadAllIcons() {
+            setTimeout(() => downloadIcon(16), 100);
+            setTimeout(() => downloadIcon(48), 200);
+            setTimeout(() => downloadIcon(96), 300);
+            setTimeout(() => downloadIcon(128), 400);
+        }
+
+        // 页面加载时转换所有图标
+        window.onload = function() {
+            svgToPng(svgData[16], 16);
+            svgToPng(svgData[48], 48);
+            svgToPng(svgData[96], 96);
+            svgToPng(svgData[128], 128);
+        };
+    </script>
+</body>
+</html>

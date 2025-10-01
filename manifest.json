@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "轻量级标签页管理器",
+  "version": "1.0.0",
+  "description": "快速搜索和管理浏览器标签页，支持模糊搜索和一键收纳功能",
+  "permissions": [
+    "tabs",
+    "storage",
+    "activeTab",
+    "tabGroups"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+        "default_popup": "popup.html",
+        "default_title": "轻量级标签页管理器"
+    },
+  "commands": {
+    "open-tab-manager": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Space",
+        "mac": "Command+Shift+Space"
+      },
+      "description": "打开标签页搜索界面"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png"
+  }
+}

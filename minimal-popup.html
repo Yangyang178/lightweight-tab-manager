@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标签页管理器 - 测试版</title>
+    <style>
+        body {
+            width: 400px;
+            min-height: 300px;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .test-section {
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .test-button:hover {
+            background: #45a049;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 8px;
+            background: #f9f9f9;
+            border-radius: 3px;
+            font-size: 11px;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        .success {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        .tabs-list {
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            padding: 5px;
+        }
+        .tab-item {
+            padding: 5px;
+            margin: 2px 0;
+            background: #f5f5f5;
+            border-radius: 2px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .tab-item:hover {
+            background: #e0e0e0;
+        }
+        .tab-item.active {
+            background: #e3f2fd;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>标签页管理器</h2>
+        <div id="status">正在初始化...</div>
+    </div>
+
+    <div class="test-section">
+        <h4>基础测试</h4>
+        <button class="test-button" onclick="testEnvironment()">环境检测</button>
+        <button class="test-button" onclick="testMessagePassing()">消息传递</button>
+        <div id="testResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h4>标签页操作</h4>
+        <button class="test-button" onclick="loadTabs()">加载标签页</button>
+        <button class="test-button" onclick="storeAllTabs()">收纳全部</button>
+        <button class="test-button" onclick="restoreStoredTabs()">恢复收纳</button>
+        <div id="tabsResult" class="result"></div>
+        <div id="tabsList" class="tabs-list" style="display: none;"></div>
+    </div>
+
+    <script>
+        let currentTabs = [];
+
+        function updateStatus(message, isError = false) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.style.color = isError ? '#c62828' : '#2e7d32';
+        }
+
+        function logTest(message, isError = false) {
+            console.log(message);
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.textContent += message + '\n';
+            resultDiv.className = 'result ' + (isError ? 'error' : 'success');
+        }
+
+        function logTabs(message, isError = false) {
+            console.log(message);
+            const resultDiv = document.getElementById('tabsResult');
+            resultDiv.textContent += message + '\n';
+            resultDiv.className = 'result ' + (isError ? 'error' : 'success');
+        }
+
+        async function testEnvironment() {
+            document.getElementById('testResult').textContent = '';
+            
+            logTest('开始环境检测...');
+            
+            try {
+                if (typeof chrome === 'undefined') {
+                    logTest('错误: chrome对象不存在', true);
+                    return;
+                }
+                logTest('✓ chrome对象存在');
+
+                if (!chrome.tabs) {
+                    logTest('错误: chrome.tabs API不可用', true);
+                    return;
+                }
+                logTest('✓ chrome.tabs API可用');
+
+                if (!chrome.storage) {
+                    logTest('错误: chrome.storage API不可用', true);
+                    return;
+                }
+                logTest('✓ chrome.storage API可用');
+
+                if (!chrome.runtime) {
+                    logTest('错误: chrome.runtime API不可用', true);
+                    return;
+                }
+                logTest('✓ chrome.runtime API可用');
+
+                logTest('环境检测完成 - 所有API都可用');
+                updateStatus('环境正常');
+            } catch (error) {
+                logTest(`环境检测异常: ${error.message}`, true);
+                updateStatus('环境异常', true);
+            }
+        }
+
+        async function testMessagePassing() {
+            logTest('开始测试消息传递...');
+            
+            try {
+                const response = await chrome.runtime.sendMessage({
+                    action: 'test',
+                    data: 'hello from popup'
+                });
+                
+                if (response && response.success) {
+                    logTest(`✓ 消息传递成功: ${response.message}`);
+                    updateStatus('通信正常');
+                } else {
+                    logTest('错误: background没有正确响应', true);
+                    updateStatus('通信异常', true);
+                }
+            } catch (error) {
+                logTest(`消息传递错误: ${error.message}`, true);
+                updateStatus('通信失败', true);
+            }
+        }
+
+        async function loadTabs() {
+            document.getElementById('tabsResult').textContent = '';
+            logTabs('开始加载标签页...');
+            
+            try {
+                const response = await chrome.runtime.sendMessage({
+                    action: 'getAllTabs'
+                });
+                
+                if (response && response.success) {
+                    currentTabs = response.tabs;
+                    logTabs(`✓ 成功加载 ${currentTabs.length} 个标签页`);
+                    displayTabs(currentTabs);
+                } else {
+                    logTabs(`加载失败: ${response?.error || '未知错误'}`, true);
+                }
+            } catch (error) {
+                logTabs(`加载标签页错误: ${error.message}`, true);
+            }
+        }
+
+        function displayTabs(tabs) {
+            const tabsList = document.getElementById('tabsList');
+            tabsList.innerHTML = '';
+            
+            if (tabs.length === 0) {
+                tabsList.style.display = 'none';
+                return;
+            }
+            
+            tabs.forEach(tab => {
+                const tabItem = document.createElement('div');
+                tabItem.className = 'tab-item' + (tab.active ? ' active' : '');
+                tabItem.textContent = `${tab.title} (${new URL(tab.url).hostname})`;
+                tabItem.onclick = () => switchToTab(tab.id);
+                tabsList.appendChild(tabItem);
+            });
+            
+            tabsList.style.display = 'block';
+        }
+
+        async function switchToTab(tabId) {
+            try {
+                const response = await chrome.runtime.sendMessage({
+                    action: 'switchToTab',
+                    tabId: tabId
+                });
+                
+                if (response && response.success) {
+                    logTabs(`✓ 切换成功`);
+                    window.close(); // 关闭popup
+                } else {
+                    logTabs(`切换失败: ${response?.message || '未知错误'}`, true);
+                }
+            } catch (error) {
+                logTabs(`切换标签页错误: ${error.message}`, true);
+            }
+        }
+
+        async function storeAllTabs() {
+            logTabs('开始收纳标签页...');
+            
+            try {
+                console.log('Popup: 发送storeAllTabs消息');
+                const response = await chrome.runtime.sendMessage({
+                    action: 'storeAllTabs'
+                });
+                
+                console.log('Popup: 收到storeAllTabs响应:', response);
+                
+                if (response && response.success) {
+                    logTabs(`✓ 收纳成功: ${response.message}`);
+                    setTimeout(() => {
+                        loadTabs(); // 重新加载标签页列表
+                    }, 500);
+                } else {
+                    logTabs(`收纳失败: ${response?.message || '未知错误'}`, true);
+                }
+            } catch (error) {
+                console.error('Popup: 收纳标签页错误:', error);
+                logTabs(`收纳标签页错误: ${error.message}`, true);
+            }
+        }
+
+        async function restoreStoredTabs() {
+            logTabs('开始恢复标签页...');
+            
+            try {
+                const response = await chrome.runtime.sendMessage({
+                    action: 'restoreStoredTabs'
+                });
+                
+                if (response && response.success) {
+                    logTabs(`✓ 恢复成功: ${response.message}`);
+                    loadTabs(); // 重新加载标签页列表
+                } else {
+                    logTabs(`恢复失败: ${response?.message || '未知错误'}`, true);
+                }
+            } catch (error) {
+                logTabs(`恢复标签页错误: ${error.message}`, true);
+            }
+        }
+
+        // 页面加载时自动运行测试
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus('正在检测环境...');
+            setTimeout(() => {
+                testEnvironment();
+                setTimeout(() => {
+                    testMessagePassing();
+                    setTimeout(() => {
+                        loadTabs();
+                    }, 500);
+                }, 500);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
