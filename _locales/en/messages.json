@@ -1,0 +1,71 @@
+{
+  "extName": { "message": "Lightweight Tab Manager" },
+  "extDescription": { "message": "Quickly search and manage browser tabs with fuzzy search and one-click store" },
+  "actionTitle": { "message": "Lightweight Tab Manager" },
+
+  "popupTitle": { "message": "Tab Manager" },
+
+  "tabCount": { "message": "$1 tabs" },
+  "storedCount": { "message": "$1 stored" },
+
+  "searchPlaceholder": { "message": "Search tab title or URL..." },
+  "clearSearchTitle": { "message": "Clear search" },
+
+  "storeAll": { "message": "Store All" },
+  "storeAllTitle": { "message": "Store all inactive tabs" },
+  "restoreStored": { "message": "Restore Stored" },
+  "restoreStoredTitle": { "message": "Restore stored tabs" },
+  "refresh": { "message": "Refresh" },
+  "refreshTitle": { "message": "Refresh tab list" },
+
+  "currentTabsTitle": { "message": "Current Tabs" },
+  "storedTabsTitle": { "message": "Stored Tabs" },
+
+  "selectAll": { "message": "Select All" },
+  "cancel": { "message": "Cancel" },
+  "clearStored": { "message": "Clear" },
+
+  "selectedCount": { "message": "Selected $1 items" },
+  "restoreSelected": { "message": "Restore Selected" },
+  "deleteSelected": { "message": "Delete Selected" },
+
+  "storedEmptyText": { "message": "No stored tabs yet" },
+  "storedEmptyHint": { "message": "Click the \"Store All\" button above to store current tabs" },
+
+  "noMatchingTabs": { "message": "No matching tabs found" },
+
+  "switchTabTitle": { "message": "Switch to this tab" },
+  "closeTabTitle": { "message": "Close tab" },
+  "restoreThisTabTitle": { "message": "Restore this tab" },
+  "deleteThisTabTitle": { "message": "Delete this tab" },
+
+  "foundCount": { "message": "Found $1" },
+
+  "restoreSuccessWithTitle": { "message": "Restored: $1" },
+  "deleteSuccessWithTitle": { "message": "Deleted: $1" },
+  "restoreSuccessCount": { "message": "Restored $1 tabs" },
+  "deleteSuccessCount": { "message": "Deleted $1 tabs" },
+  "storeSuccessCount": { "message": "Stored $1 tabs" },
+
+  "pleaseSelectRestore": { "message": "Please select tabs to restore" },
+  "pleaseSelectDelete": { "message": "Please select tabs to delete" },
+  "noStoredTabs": { "message": "No stored tabs" },
+  "clearStoredConfirm": { "message": "Clear all $1 stored tabs?" },
+  "clearStoredSuccess": { "message": "Cleared all stored tabs" },
+  "simulateAction": { "message": "Simulated action" },
+  "bulkRestoreFailed": { "message": "Bulk restore failed: $1" },
+  "bulkDeleteFailed": { "message": "Bulk delete failed: $1" },
+
+  "formatDaysAgo": { "message": "$1 days ago" },
+  "formatHoursAgo": { "message": "$1 hours ago" },
+  "formatMinutesAgo": { "message": "$1 minutes ago" },
+  "formatJustNow": { "message": "Just now" },
+
+  "allTabsManagedTitle": { "message": "Tab management complete" },
+  "allTabsManagedDesc": { "message": "All tabs are organized. Keep great browsing habits!" }
+}
+  "errorSwitchFailed": { "message": "Switch failed" },
+  "errorCloseFailed": { "message": "Close failed" },
+  "errorStoreFailed": { "message": "Store failed" },
+  "errorRestoreFailed": { "message": "Restore failed" },
+  "errorDeleteFailed": { "message": "Delete failed" },

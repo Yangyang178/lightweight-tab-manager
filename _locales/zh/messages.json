@@ -1,0 +1,71 @@
+{
+  "extName": { "message": "轻量级标签页管理器" },
+  "extDescription": { "message": "快速搜索和管理浏览器标签页，支持模糊搜索和一键收纳功能" },
+  "actionTitle": { "message": "轻量级标签页管理器" },
+
+  "popupTitle": { "message": "标签页管理器" },
+
+  "tabCount": { "message": "$1 个标签页" },
+  "storedCount": { "message": "$1 个已收纳" },
+
+  "searchPlaceholder": { "message": "搜索标签页标题或网址..." },
+  "clearSearchTitle": { "message": "清空搜索" },
+
+  "storeAll": { "message": "收纳全部" },
+  "storeAllTitle": { "message": "收纳所有非活跃标签页" },
+  "restoreStored": { "message": "恢复收纳" },
+  "restoreStoredTitle": { "message": "恢复已收纳的标签页" },
+  "refresh": { "message": "刷新" },
+  "refreshTitle": { "message": "刷新标签页列表" },
+
+  "currentTabsTitle": { "message": "当前标签页" },
+  "storedTabsTitle": { "message": "已收纳标签页" },
+
+  "selectAll": { "message": "全选" },
+  "cancel": { "message": "取消" },
+  "clearStored": { "message": "清空" },
+
+  "selectedCount": { "message": "已选择 $1 项" },
+  "restoreSelected": { "message": "恢复选中" },
+  "deleteSelected": { "message": "删除选中" },
+
+  "storedEmptyText": { "message": "暂无已收纳的标签页" },
+  "storedEmptyHint": { "message": "点击上方“收纳全部”按钮来收纳当前标签页" },
+
+  "noMatchingTabs": { "message": "没有找到匹配的标签页" },
+
+  "switchTabTitle": { "message": "切换到此标签页" },
+  "closeTabTitle": { "message": "关闭标签页" },
+  "restoreThisTabTitle": { "message": "恢复此标签页" },
+  "deleteThisTabTitle": { "message": "删除此标签页" },
+
+  "foundCount": { "message": "找到 $1 个" },
+
+  "restoreSuccessWithTitle": { "message": "恢复成功：$1" },
+  "deleteSuccessWithTitle": { "message": "删除成功：$1" },
+  "restoreSuccessCount": { "message": "成功恢复 $1 个标签页" },
+  "deleteSuccessCount": { "message": "成功删除 $1 个标签页" },
+  "storeSuccessCount": { "message": "已收纳 $1 个标签页" },
+
+  "pleaseSelectRestore": { "message": "请先选择要恢复的标签页" },
+  "pleaseSelectDelete": { "message": "请先选择要删除的标签页" },
+  "noStoredTabs": { "message": "没有收纳的标签页" },
+  "clearStoredConfirm": { "message": "确定要清空所有 $1 个收纳的标签页吗？" },
+  "clearStoredSuccess": { "message": "已清空所有收纳的标签页" },
+  "simulateAction": { "message": "模拟功能" },
+  "bulkRestoreFailed": { "message": "批量恢复失败：$1" },
+  "bulkDeleteFailed": { "message": "批量删除失败：$1" },
+
+  "formatDaysAgo": { "message": "$1 天前" },
+  "formatHoursAgo": { "message": "$1 小时前" },
+  "formatMinutesAgo": { "message": "$1 分钟前" },
+  "formatJustNow": { "message": "刚刚" },
+
+  "allTabsManagedTitle": { "message": "标签页管理完成" },
+  "allTabsManagedDesc": { "message": "所有标签页都已整理完毕，保持良好的浏览习惯！" }
+}
+  "errorSwitchFailed": { "message": "切换失败" },
+  "errorCloseFailed": { "message": "关闭失败" },
+  "errorStoreFailed": { "message": "收纳失败" },
+  "errorRestoreFailed": { "message": "恢复失败" },
+  "errorDeleteFailed": { "message": "删除失败" },
